@@ -39,3 +39,5 @@ nnoremap <leader>rl :Telescope rails libs<CR>
 :Telescope rails libs
 ```
 
+
+The migrations picker lists files in ascending filename order until you start typing a search.
