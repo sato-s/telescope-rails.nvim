@@ -26,15 +26,15 @@ end
 
 local find_rails = function(target, target_path, opts)
   opts = opts or {}
+  local command = { "find", target_path, "-type", "f" }
+  if target == "migrations" then
+    command = { "sh", "-c", 'find "$1" -type f | LC_ALL=C sort', "sh", target_path }
+  end
+
   pickers
     .new(opts, {
       prompt_title = target,
-      finder = finders.new_oneshot_job({
-        "find",
-        target_path,
-        "-type",
-        "f",
-      }, {
+      finder = finders.new_oneshot_job(command, {
         entry_maker = function(file)
           local path_without_prefix = path_to_display_name(file, target_path)
           return {
